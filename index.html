@@ -1089,11 +1089,19 @@ function clearMsg(id) {
   const el = document.getElementById(id); if (el) el.innerHTML='';
 }
 async function gasGet(p) {
-  const r = await fetch(GAS_URL+'?'+new URLSearchParams(p));
+  const r = await fetch(GAS_URL + '?' + new URLSearchParams(p), {
+    redirect: 'follow'
+  });
   return r.json();
 }
+
 async function gasPost(b) {
-  const r = await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  const r = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(b),
+    redirect: 'follow'
+  });
   return r.json();
 }
 
