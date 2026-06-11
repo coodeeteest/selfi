@@ -1189,16 +1189,25 @@ async function openCamera(){
   } catch(e){ msgEl('submitMsg','ক্যামেরা চালু করতে পারেনি। অনুমতি দিন।','error'); }
 }
 function capturePhoto(){
-  const v=document.getElementById('videoEl'),c=document.getElementById('canvasEl'),ctx=c.getContext('2d');
-  c.width=v.videoWidth||640; c.height=v.videoHeight||480;
-  ctx.drawImage(v,0,0,c.width,c.height);
-  capturedPhoto=c.toDataURL('image/jpeg',0.85);
-  const p=document.getElementById('previewImg');
-  p.src=capturedPhoto; p.style.display='block';
-  document.getElementById('cameraWrap').style.display='none';
-  document.getElementById('captureBtn').style.display='none';
-  document.getElementById('retakeBtn').style.display='inline-flex';
-  document.getElementById('submitBtn').style.display='flex';
+  const v = document.getElementById('videoEl');
+  const c = document.getElementById('canvasEl');
+  const ctx = c.getContext('2d');
+
+  // ← ছবি 320×240 তে সীমিত করুন (GAS payload safe)
+  c.width  = 320;
+  c.height = 240;
+  ctx.drawImage(v, 0, 0, 320, 240);
+
+  // ← quality 0.6 দিন (ফাইল ~15-25KB হবে)
+  capturedPhoto = c.toDataURL('image/jpeg', 0.6);
+
+  const p = document.getElementById('previewImg');
+  p.src = capturedPhoto;
+  p.style.display = 'block';
+  document.getElementById('cameraWrap').style.display = 'none';
+  document.getElementById('captureBtn').style.display = 'none';
+  document.getElementById('retakeBtn').style.display = 'inline-flex';
+  document.getElementById('submitBtn').style.display = 'flex';
   stopCamera();
 }
 function retakePhoto(){
